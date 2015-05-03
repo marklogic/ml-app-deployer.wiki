@@ -24,11 +24,11 @@ The config directory can have the following default structure, which is based on
 - flexrep
 - forests
 - groups
-
+- hosts
 - partitions
-
 - scheduled-tasks
-- security, with subdirectories of roles, users, amps, privileges
+- security, with subdirectories of roles, users, amps, privileges, certificate authorities, certificate revocation lists, certificate templates, certificates, external-security, protected collections
+- sql
 
 ### Directory structure for a Java project
 
