@@ -43,3 +43,22 @@ To distinguish these directories from other application directories - e.g. src/m
 
 These should be defaults and configurable within a build tool.
 
+### Implementation notes
+
+For each "category" of endpoints as defined by the Management API documentation, we can have a Java Service class that is responsible for invoking each of the endpoints. Each Service class will depend on an instance of a Spring RestTemplate that is configured to handle authentication. Each Service class should also depend on a base URL - something of the form http://localhost:8002 - so that the class doesn't have to worry about how to connect to an ML host, it just focuses on the Management endpoints that it knows about. 
+
+Each Service class will also depend on a File path that identifies the configuration directory. The Service class will then have knowledge of where to find the configuration files within that directory specific to the endpoints it knows about.
+
+For flexibility, the Service class should expose public methods that accept a String as an input for the JSON/XML to be sent to an endpoint so that clients aren't bound to providing files on disk. 
+
+### Implementation example
+
+The scheduled tasks endpoints - http://docs.marklogic.com/REST/management/scheduled-tasks - can be handled by a ScheduledTasksService. It would have a constructor of:
+
+- public ScheduledTasksService(RestTemplate restTemplate, String baseUrl);
+
+It would then have methods such as:
+
+- public void createTasks(File configDir, String groupId);
+
+The createTasks method would look in configDir/scheduled-tasks for JSON or XML files. For each file, it would make a POST request to http://docs.marklogic.com/REST/POST/manage/v2/tasks to create a scheduled task, using the groupId as a parameter and sending the format parameter with a value based on the input file type. 
