@@ -16,3 +16,11 @@ Each manager class should adhere to the following:
 * It should have a single constructor that requires an instance of ManageClient, which wraps an instance of Spring's RestTemplate with convenience methods for talking to the Management API
 * It should have as many fine-grained public methods as necessary to cover all endpoints and features provided by its corresponding section of the Management API
 * It should use the Logger instance provided by AbstractManager and log helpful messages at the INFO level. Each invocation of the Management API through the ManageClient instance should have a log message before and after it to explain what is about to happen and what just happened. This both helps debugging when something goes wrong and provides good visibility of exactly what the manager is doing. 
+
+# Testing
+
+A manager class can be tested by extending AbstractMgmtTest, which utilizes the Spring framework for defining MarkLogic connection information and providing an instance of ManageClient, along with a few other beans. Depending on what the manager does, it can use convenience methods in AbstractMgmtTest for quickly creating a sample REST API application and then deleting it (the test should never leave any "residue" behind). 
+
+As an example of a test that doesn't need to create the sample app, ManageHostsTest simply instantiates HostManager with the test-framework-provided instance of ManageClient. Conversely, a test for verifying that a database can be updated would most likely create the sample app to get a database in place and then use DatabaseManager to update the database. 
+
+Tests for manager classes should always verify that the expected outcomes of invoking a Management API endpoint are actually met. This often is done by invoking other Management API endpoints to inspect the state of the MarkLogic server. 
