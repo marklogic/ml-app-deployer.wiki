@@ -1,0 +1,1 @@
+The [DeployDatabaseCommand class](https://github.com/rjrudin/ml-app-deployer/blob/master/src/main/java/com/rjrudin/marklogic/appdeployer/command/databases/DeployDatabaseCommand.java) can be used to create any sort of databases with any number of custom forests. Take a look at the comments on each attribute in this class to understand how to configure it based on your use case. 
