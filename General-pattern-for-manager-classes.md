@@ -8,7 +8,7 @@ Note that the managers are completely separate from the app deployer classes. Th
 
 Each manager class should be named after the singular form of the noun that it represents - e.g. DatabaseManager, ForestManager, HostManager. 
 
-Each manager class should be placed in a package under com.rjrudin.marklogic.mgmt that corresponds to the name of the section that it represents. For example, the Databases manager should be located at com.rjrudin.marklogic.mgmt.databases.DatabaseManager. 
+Each manager class should be placed in a package under com.marklogic.mgmt that corresponds to the name of the section that it represents. For example, the Databases manager should be located at com.marklogic.mgmt.databases.DatabaseManager. 
 
 ## Implementation
 
