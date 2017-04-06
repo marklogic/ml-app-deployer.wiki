@@ -2,9 +2,9 @@ The intent of Export API - currently on the dev branch under com.marklogic.appde
 
 A few notes on the API:
 
-# ResourceExporter is a simple interface for encapsulating an export operation for a particular resource
-# AbstractResourceExporter is a simple base class for helping implement ResourceExporter. May add a Spring TaskExecutor here in the future to support multithreading.
-# AbstractNamedResourceExporter is ideally the class you can extend when adding support for another resource. See how UserExporter and RoleExporter subclass this.
-# Exporter is an optional "fluent" interface for writing a series of export steps. 
+1. ResourceExporter is a simple interface for encapsulating an export operation for a particular resource
+1. AbstractResourceExporter is a simple base class for helping implement ResourceExporter. May add a Spring TaskExecutor here in the future to support multithreading.
+1. AbstractNamedResourceExporter is ideally the class you can extend when adding support for another resource. See how UserExporter and RoleExporter subclass this.
+1. Exporter is an optional "fluent" interface for writing a series of export steps. 
 
 When adding support for a new resource, please adhere to the same package structure that's used under com.marklogic.appdeployer.command and com.marklogic.mgmt too - i.e. use package names based on the Manage API endpoints. And name classes similar to how the *Manager classes are named - e.g. UserExporter (UserManager), RoleExporter (RoleManager). 
