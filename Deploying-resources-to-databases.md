@@ -1,0 +1,25 @@
+The following resource types are all deployed "to" a database - i.e. deploying each of them results in documents being inserted into a database:
+
+- Alerts
+- Flexible Replication
+- Temporal (for configuring bi-temporal support)
+- View schemas (for configuring e.g. SQL access)
+
+Until version 2.9.0 of ml-app-deployer, support was only provided for deploying these resource types into the application's main content database. And the files for each resource type were expected to be found in the root configuration directory. So you could have a setup like this:
+
+    /alert/configs/my-config.json
+    /databases/content-database.json
+    /flexrep/configs/my-config.xml
+    /view-schemas/my-schema.json
+    /temporal/axis/my-axis.json
+
+And that worked just fine when you only wanted to deploy these resources to your application's main content database.
+
+Version 2.9.0 of ml-app-deployer now provides support for deploying these resources into any database. The key is where the resource files are located. Instead of being located in the top-level directories above, they must be placed under a directory under "databases" that is named after the database that the resources are deployed to.
+
+Example - if you want to deploy an alert configuration to a database named "my-other-content-database", you'd have the following setup:
+
+    /databases/my-other-content-database.json (the name of this file doesn't matter)
+    /databases/my-other-content-database/alert/configs/my-config.json
+
+Each directory named after a database then acts as a "mini" configuration directory. 
