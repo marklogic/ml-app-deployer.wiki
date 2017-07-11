@@ -17,9 +17,13 @@ And that worked just fine when you only wanted to deploy these resources to your
 
 Version 2.9.0 of ml-app-deployer now provides support for deploying these resources into any database. The key is where the resource files are located. Instead of being located in the top-level directories above, they must be placed under a directory under "databases" that is named after the database that the resources are deployed to.
 
-Example - if you want to deploy an alert configuration to a database named "my-other-content-database", you'd have the following setup:
+## Example
+
+If you want to deploy an alert configuration to a database named "my-other-content-database", you'd have the following setup:
 
     /databases/my-other-content-database.json (the name of this file doesn't matter)
     /databases/my-other-content-database/alert/configs/my-config.json
 
-Each directory named after a database then acts as a "mini" configuration directory. 
+Each directory named after a database then acts as a "mini" configuration directory. Similar to "alert", you can also have "flexrep", "temporal", and "view-schemas" directories under "my-other-content-database", with each containing resources that will be deployed to my-other-content-database.
+
+Note that for temporal and view-schemas, the resources are deployed to the schemas database associated with the content database. So if you have two content databases that share the same schemas database, you only need to define temporal and view-schemas for one of those databases. 
