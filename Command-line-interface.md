@@ -1,5 +1,7 @@
 Ticket #247 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. 
 
+The first release of the executable jar can be downloaded from the [3.5.1 release page](https://github.com/marklogic-community/ml-app-deployer/releases/tag/3.5.1).
+
 ## Usage
 
 Assuming a jar name of "deployer.jar", you can run it as an executable jar with no arguments to get usage information:
@@ -10,7 +12,11 @@ This lists all of the supported options and commands. Note the syntax for includ
 
     Usage: java -jar <name of jar> [options] [command] [command options]
 
-All properties defined by the [ml-gradle Property Reference](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) can be included via the "-P" option, mimicking Gradle's behavior:
+The simplest thing possible, requiring no resource files, is to run the "mlDeploy" command, which will create a new REST application (server + content database + modules database):
+
+    java -jar deployer.jar mlDeploy
+
+Of course, you typically want to set some properties to configure an application before deploying it. All properties defined by the [ml-gradle Property Reference](https://github.com/marklogic-community/ml-gradle/wiki/Property-reference) can be included via the "-P" option, mimicking Gradle's behavior:
 
     java -jar deployer.jar -PmlAppName=example -PmlRestPort=8005 mlDeploy
 
