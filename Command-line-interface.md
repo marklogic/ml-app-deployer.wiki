@@ -1,6 +1,6 @@
 Ticket #247 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. 
 
-The first release of the executable jar can be downloaded from the [3.5.1 release page](https://github.com/marklogic-community/ml-app-deployer/releases/tag/3.5.1).
+The first release of the executable jar can be downloaded from the [3.5.1 release page](https://github.com/marklogic-community/ml-app-deployer/releases/tag/3.5.1). Comments/bugs/feature requests - please create a new issue to help mature this!
 
 ## Usage
 
