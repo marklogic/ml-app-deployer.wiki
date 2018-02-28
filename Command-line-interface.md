@@ -1,6 +1,6 @@
-Ticket #247 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. 
+Version 3.5.1 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. You simply run "java -jar" against an executable jar that contains the ml-app-deployer code and all of its dependencies, as shown below. 
 
-The first release of the executable jar can be downloaded from the [3.5.1 release page](https://github.com/marklogic-community/ml-app-deployer/releases/tag/3.5.1). Comments/bugs/feature requests - please create a new issue to help mature this!
+The first release of this executable jar can be downloaded from the [3.5.1 release page](https://github.com/marklogic-community/ml-app-deployer/releases/tag/3.5.1). Comments/bugs/feature requests are welcome - please create a new issue to help improve this!
 
 ## Usage
 
@@ -8,7 +8,7 @@ Assuming a jar name of "deployer.jar", you can run it as an executable jar with 
 
     java -jar deployer.jar
 
-This lists all of the supported options and commands. Note the syntax for including options and commands - the options come first:
+This lists all of the supported options and commands. Note the syntax for including options and commands - the options come first (currently none of the commands support command options, so the command will always be the last argument):
 
     Usage: java -jar <name of jar> [options] [command] [command options]
 
