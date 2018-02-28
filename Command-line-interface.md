@@ -1,4 +1,4 @@
-Ticket #244 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. 
+Ticket #247 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. 
 
 ## Usage
 
