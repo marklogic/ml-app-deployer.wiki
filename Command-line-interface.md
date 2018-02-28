@@ -1,5 +1,7 @@
 Ticket #244 adds support for a command line interface (CLI) for ml-app-deployer. This uses [JCommander](http://jcommander.org/) to parse command line arguments and determine which ml-app-deployer command or set of commands to invoke. 
 
+## Usage
+
 Assuming a jar name of "deployer.jar", you can run it as an executable jar with no arguments to get usage information:
 
     java -jar deployer.jar
@@ -18,6 +20,8 @@ Each command looks for resource and module files in the default locations as def
 
     java -jar deployer.jar -PmlConfigPath=path/to/my/stuff mlDeploy
 
+## Reading properties from a file
+
 Adding an option for every "ml*" property can be tedious. It can be easier to add them to a regular Java properties file without the "-P" option and then refer to that file:
 
     java -jar deployer.jar -f my.properties
@@ -28,6 +32,8 @@ Adding an option for every "ml*" property can be tedious. It can be easier to ad
     # Hopefully this port is free!
     mlRestPort=8005
 
+## Undoing commands
+
 Commands are executed by default. To undo a command, include "-u". For example, the following will deploy roles:
 
     java -jar deployer.jar mlDeployRoles
@@ -36,9 +42,9 @@ Whereas this will undeploy the roles:
 
     java -jar deployer.jar -u mlDeployRoles
 
+## Adjusting logging
+
 The jar uses [Logback](https://logback.qos.ch/) for logging, and it defaults to info-level logging. This can be adjusted via the "-i" option:
 
     java -jar deployer.jar -i DEBUG mlDeploy
     java -jar deployer.jar -i WARN mlDeploy
-
-
