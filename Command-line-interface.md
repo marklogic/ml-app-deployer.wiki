@@ -12,6 +12,10 @@ This lists all of the supported options and commands. Note the syntax for includ
 
     Usage: java -jar <name of jar> [options] [command] [command options]
 
+In version 3.6.0, you can also see all of the supported properties:
+
+    java -jar deployer.jar -p
+
 The simplest thing possible, requiring no resource files, is to run the "mlDeploy" command, which will create a new REST application (server + content database + modules database):
 
     java -jar deployer.jar mlDeploy
