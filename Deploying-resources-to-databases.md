@@ -4,6 +4,7 @@ The following resource types are all deployed "to" a database - i.e. deploying e
 - Flexible Replication
 - Temporal (for configuring bi-temporal support)
 - View schemas (for configuring e.g. SQL access)
+- Triggers (as of version 3.6.2)
 
 Until version 2.9.0 of ml-app-deployer, support was only provided for deploying these resource types into the application's main content database. And the files for each resource type were expected to be found in the root configuration directory. So you could have a setup like this:
 
