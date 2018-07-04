@@ -4,7 +4,7 @@ To resolve this, a command class that extends [AbstractResourceCommand](https://
 
 Here's how it works, using a certificate template and an app server as an example:
 
-1. [CreateCertificateTemplatesCommand](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/security/CreateCertificateTemplatesCommand.java) sets storeResourceIdsAsCustomTokens to true.
+1. [DeployCertificateTemplatesCommand](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/security/DeployCertificateTemplatesCommand.java) sets storeResourceIdsAsCustomTokens to true.
 1. When a cert template is created or updated, AbstractResourceCommand will store a token with a key of "%%id-(resources name)-(resource name)%%" and a value of the created/updated resource ID. Assuming a cert template name of "sample-template" and an ML-generated ID of 12345, the key will be "%%id-certificate-templates-sample-template" and the value will be 12345.
 1. In the config file for an app server that wishes to use sample-template, a developer can include (assuming JSON) "ssl-certificate-template":"%%id-certificate-templates-sample-template%%". When that file is processed, the token will be replaced with the ID of the cert template.
 
