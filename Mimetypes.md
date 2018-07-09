@@ -6,4 +6,8 @@ Starting in 3.8.1, the MimetypeManager includes support - which is enabled by de
 
     The properties in the payload for mimetype application/ditamap+xml are the same as what's already set in MarkLogic, so the mimetype will not be updated
 
+However, if the mimetype properties do differ, the mimetype will be correctly updated (thus triggering a restart in MarkLogic), and you'll see the following logging at the info level:
+
+    The properties in the payload for mimetype application/ditamap+xml differ from what's already set in MarkLogic, so the mimetype will be updated
+
 This behavior can be disabled by setting the "mlUpdateMimetypeWhenPropertiesAreEqual" property to "true", which means mimetypes are always updated. 
