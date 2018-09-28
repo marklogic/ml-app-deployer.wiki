@@ -18,6 +18,11 @@ And that worked just fine when you only wanted to deploy these resources to your
 
 Version 2.9.0 of ml-app-deployer now provides support for deploying these resources into any database. The key is where the resource files are located. Instead of being located in the top-level directories above, they must be placed under a directory under "databases" that is named after the database that the resources are deployed to.
 
+Note that for triggers, the name of the database in the path should be the name of the triggers database. For example, if you have two triggers databases named "triggers1" and "triggers2", you could deploy different triggers to them via the following directories:
+
+    ./ml-config/databases/triggers1/triggers
+    ./ml-config/databases/triggers2/triggers
+
 ## Example
 
 If you want to deploy an alert configuration to a database named "my-other-content-database", you'd have the following setup:
