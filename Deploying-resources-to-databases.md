@@ -2,9 +2,10 @@ The following resource types are all deployed "to" a database - i.e. deploying e
 
 - Alerts
 - Flexible Replication
+- Schemas (as of version 3.11.0)
 - Temporal (for configuring bi-temporal support)
-- View schemas (for configuring e.g. SQL access)
 - Triggers (as of version 3.6.2)
+- View schemas (for configuring e.g. SQL access)
 
 Until version 2.9.0 of ml-app-deployer, support was only provided for deploying these resource types into the application's main content database. And the files for each resource type were expected to be found in the root configuration directory. So you could have a setup like this:
 
@@ -33,3 +34,7 @@ If you want to deploy an alert configuration to a database named "my-other-conte
 Each directory named after a database then acts as a "mini" configuration directory. Similar to "alert", you can also have "flexrep", "temporal", and "view-schemas" directories under "my-other-content-database", with each containing resources that will be deployed to my-other-content-database.
 
 Note that for temporal and view-schemas, the resources are deployed to the schemas database associated with the content database. So if you have two content databases that share the same schemas database, you only need to define temporal and view-schemas for one of those databases. 
+
+## A note about schemas
+
+Support for schemas was added in 3.11.0. Schemas aren't actually resources, as defined by the Manage API. But this technicality is ignored in favor of the convenience of being able to load different sets of schemas into different schemas databases via this convention. 
