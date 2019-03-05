@@ -17,11 +17,20 @@ task setHostTokens {
 		def hostManager = new com.marklogic.mgmt.resource.hosts.HostManager(new com.marklogic.mgmt.ManageClient(manageConfig));
 
 		hostManager.getHostNames().eachWithIndex { hostName, index ->
-			mlAppConfig.customTokens.put("mlHostName" + index, hostName)
+			mlAppConfig.customTokens.put("%%mlHostName" + index + "%%", hostName)
 		}
 
-		println "First host: " + mlAppConfig.customTokens.get("mlHostName0")
+		println "First host: " + mlAppConfig.customTokens.get("%%mlHostName0%%")
 	}
 }
 mlDeployApp.dependsOn setHostTokens
+mlDeployTasks.dependsOn setHostTokens
 ```
+
+You can then reference the token in a scheduled task file like this:
+
+```
+"task-host": "%%mlHostName0%%"
+```
+
+Note there's nothing special about the "%%" delimiters, they're just a default way of making tokens more obvious and less susceptible to being replaced by accident. 
