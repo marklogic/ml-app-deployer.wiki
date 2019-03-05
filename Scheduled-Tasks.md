@@ -17,10 +17,10 @@ task setHostTokens {
 		def hostManager = new com.marklogic.mgmt.resource.hosts.HostManager(new com.marklogic.mgmt.ManageClient(manageConfig));
 
 		hostManager.getHostNames().eachWithIndex { hostName, index ->
-			project.extensions.add("mlHostName" + index, hostName)
+			mlAppConfig.customTokens.put("mlHostName" + index, hostName)
 		}
 
-		println "First host: " + project.property("mlHostName0")
+		println "First host: " + mlAppConfig.customTokens.get("mlHostName0")
 	}
 }
 mlDeployApp.dependsOn setHostTokens
