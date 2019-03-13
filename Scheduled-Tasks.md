@@ -8,7 +8,25 @@ Release 3.10.0 introduces support for deploying multiple scheduled tasks with th
 
 The Manage API for creating a scheduled task accepts a property named "task-host", which must be a host name. But you rarely want to hardcode this, as those names are likely to change across environments. 
 
-Support for doing this more easily will soon arrive in a new version of ml-gradle/ml-app-deployer, but in the mean time, you can use a script like one below to fetch the host names and set them as tokens that can be replaced in payload files (this particular script assumes there are at most 3 hosts; you can of course customize this to support any number of hosts). 
+### For version 3.13.0 or higher
+
+Starting with version 3.13.0, you can set the following property so that host names are automatically added to the custom tokens map before any commands are executed:
+
+    mlAddHostNameTokens=true
+
+For each host in your cluster, a token will be added to the token map (appConfig.getCustomTokens()) with a name of "mlHostName(host index)". For example, if you have 3 hosts in your cluster with names host1, host2, and host3, the following 3 tokens will be added to the map:
+
+    mlHostName1=host1
+    mlHostName2=host2
+    mlHostName3=host3
+
+These tokens can then be referenced in scheduled task files - e.g.
+
+    "task-host": "%%mlHostName1%%"
+
+### Prior to 3.13.0
+
+Before version 3.13.0, you can use a script like one below to fetch the host names and set them as tokens that can be replaced in payload files (this particular script assumes there are at most 3 hosts; you can of course customize this to support any number of hosts). 
 
 ```
 task setHostTokens {
