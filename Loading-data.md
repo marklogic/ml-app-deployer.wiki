@@ -14,8 +14,8 @@ The following properties are available for configuring this feature (all, unless
 | mlDataBatchSize | The number of documents to include in each call to MarkLogic. Defaults to 100. |
 | mlDataCollections | Comma-delimited list of collection names assigned to each document. No default value. |
 | mlDataDatabaseName | Database to load documents into; if set, then ml-app-deployer will connect via the App-Services app server to load the documents. No default value. |
-| mlDataPaths | Comma-delimited list of data paths. Defaults to src/main/ml-data. |
 | mlDataLoadingEnabled | Whether this feature is enabled. Defaults to true. |
 | mlDataLogUris | Whether the URI of every document inserted should be logged. Defaults to true. |
+| mlDataPaths | Comma-delimited list of data paths. Defaults to src/main/ml-data. |
 | mlDataPermissions | Comma-delimited list of permissions (role1,capability1,role2,capability2,etc) assigned to each document. No default value (which typically means you'll get rest-reader/read and rest-writer/update as permissions on each document). |
 | mlDataReplaceTokens | Whether tokens should be replaced in each document, where tokens are obtained from the custom tokens map on the AppConfig object. Defaults to true. |
