@@ -1,5 +1,7 @@
 The 3.13.0 release provides a new command for loading data via [the support provided in ml-javaclient-util](https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files). The intent of this is to provide a simple mechanism for loading data that should be part of any deployment. The support for loading files from disk as documents is already used for loading modules and schemas, so this is just extending that support for loading arbitrary data.
 
+For an ml-gradle project, it's likely you'll still have plenty of reasons for using mlcp to load data, as mlcp provides a number of useful options for parsing delimited data and loading data from zips. This feature is focused strictly on loading a directory of files into a database such that the documents in the database mirror those in the directory.
+
 This feature has the following default behavior:
 
 1. src/main/ml-data is the default path for finding files to load. 
