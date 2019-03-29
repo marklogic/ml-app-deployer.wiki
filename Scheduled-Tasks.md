@@ -24,6 +24,8 @@ These tokens can then be referenced in scheduled task files - e.g.
 
     "task-host": "%%mlHostName1%%"
 
+Note that in order for these tokens to be added, a command must be executed via a subclass of AbstractAppDeployer. In an ml-gradle context, this means you need to run a task that deploys resources (mlDeploy or any task that starts with mlDeploy*). 
+
 ### Prior to 3.13.0
 
 Before version 3.13.0, you can use a script like one below to fetch the host names and set them as tokens that can be replaced in payload files (this particular script assumes there are at most 3 hosts; you can of course customize this to support any number of hosts). 
