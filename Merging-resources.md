@@ -8,9 +8,7 @@ For version 3.14.0, merging is supported for the following resource types:
 - Databases
 - Privileges
 - Roles
-- Scheduled tasks
 - Servers
-- Triggers
 - Users
 
 ## How resources are merged together
