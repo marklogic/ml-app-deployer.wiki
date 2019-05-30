@@ -21,3 +21,7 @@ The following properties are available for configuring this feature (all, unless
 | mlDataPaths | Comma-delimited list of data paths. Defaults to src/main/ml-data. |
 | mlDataPermissions | Comma-delimited list of permissions (role1,capability1,role2,capability2,etc) assigned to each document. No default value (which typically means you'll get rest-reader/read and rest-writer/update as permissions on each document). |
 | mlDataReplaceTokens | Whether tokens should be replaced in each document, where tokens are obtained from the custom tokens map on the AppConfig object. Defaults to true. |
+
+## Filtering content
+
+Starting in 3.15.0, the DataConfig object belonging to AppConfig defaults its fileFilter property to be an instance of [DefaultFileFilter](https://github.com/marklogic-community/ml-javaclient-util/blob/master/src/main/java/com/marklogic/client/ext/modulesloader/impl/DefaultFileFilter.java), which ignores every file starting with a "." or in a directory starting with ".". 
