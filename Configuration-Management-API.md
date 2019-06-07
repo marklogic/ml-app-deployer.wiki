@@ -6,6 +6,8 @@ CMA usage was first introduced in version 3.8.0 of ml-app-deployer, where it was
 
 The 3.15.0 release also defaults to using CMA for all supported resource types except servers. This support has been tested extensively, but if you run into any problems with it, you can turn off CMA usage completely by setting the "mlDeployWithCma" property to "false" (and please file an issue too). 
 
+**Note** - the 3.15.0 release should be used with MarkLogic 9.0-9 or higher. This is due to some bugs in CMA pertaining to users in versions of MarkLogic prior to 9.0-9. If you're not yet on 9.0-9, you should disable deploying users with CMA via hte "mlDeployUsersWithCma" property. 
+
 ## Combined requests
 
 Version 3.15.0 also introduces the concept of combining certain resource types into a single CMA request for further performance gains. In 3.15.0, the following combined requests are submitted:
