@@ -11,3 +11,4 @@ For a complete list of all supported resource types, please see [the ml-gradle r
 - [[Mimetypes]]
 - [[Plugins]]
 - [[Scheduled Tasks]]
+- [[Users]]
