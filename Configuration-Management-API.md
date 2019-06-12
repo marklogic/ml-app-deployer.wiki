@@ -10,6 +10,10 @@ The 3.15.0 release also defaults to using CMA for all supported resource types e
 
 The 3.15.0 release and higher should be used with MarkLogic 9.0-9 or higher. This is due to some bugs in CMA pertaining to users in versions of MarkLogic prior to 9.0-9. If you're not yet on 9.0-9, you should disable deploying users with CMA via the "mlDeployUsersWithCma" property. 
 
+Depending on how your databases and roles are configured, you may also run into issues with CMA on versions of MarkLogic prior to 9.0-9. If so, you can use "mlDeployDatabasesWithCma" and "mlDeployRolesWithCma" to turn off CMA usage for databases and roles. 
+
+Note that, as shown in the table below, mlDeployWithCma can be set to false to turn off all CMA usage. 
+
 ## Combined requests
 
 Version 3.15.0 also introduces the concept of combining certain resource types into a single CMA request for further performance gains. In 3.15.0, the following combined requests are submitted:
