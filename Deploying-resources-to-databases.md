@@ -24,6 +24,20 @@ Note that for triggers, the name of the database in the path should be the name 
     ./ml-config/databases/triggers1/triggers
     ./ml-config/databases/triggers2/triggers
 
+### What to do when your database name isn't known at build time
+
+Starting in version 3.16.0, an alternate mechanism is provided for determining the database that the resources are associated with. When your database name isn't known at build time - likely because it's determined by property values - you won't be able to have a directory named after the database. Instead, you can name the directory to match the name of the database file, minus its extension, that defines the database with which you want to associate the resources.
+
+For example, let's say you have a database file named "my-database.json" with the following in it:
+
+    "database-name": "%%someProperty%%"
+
+To associate a trigger with this database - whose name we don't know at build time - we create the following directory and file:
+
+    src/main/ml-config/databases/my-database/triggers/my-trigger.json
+
+ml-app-deployer will see the directory name of "my-database" and first check to see if that's a valid database in MarkLogic. In our case, it's not. So ml-app-deployer will then look for a file whose name, minus its extension, is "my-database". It finds out "my-database.json" file. It then reads in the contents of that file, replacing tokens, and determines that the name of the database is whatever the value of "someProperty" is. 
+
 ## Example
 
 If you want to deploy an alert configuration to a database named "my-other-content-database", you'd have the following setup:
