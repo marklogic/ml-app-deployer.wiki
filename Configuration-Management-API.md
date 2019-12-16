@@ -14,6 +14,17 @@ Depending on how your databases and roles are configured, you may also run into 
 
 Note that, as shown in the table below, mlDeployWithCma can be set to false to turn off all CMA usage. 
 
+## CMA and XML resource files
+
+If you're defining your resource files in XML, you may run into issues when using the CMA. The reason for that is that when ml-app-deployer submits a request to the CMA endpoint, it does so using a JSON payload. Thus, if you've defined your resources in XML, each resource must be converted into JSON so it can be included in the CMA request. That conversion depends on a set of Java classes in ml-app-deployer that supports unmarshalling XML into instances of those Java classes and then marshalling them out to JSON. But those Java classes are not tightly bound to the latest schema of the Manage API - i.e. at any point, there may be gaps with those classes and what the Manage API supports. 
+
+Thus, if you're using XML resource files, consider one of the following two options:
+
+1. Disable CMA usage, either via mlDeployWithCma=false or disabling it for the resource(s) that you're defining in XML
+1. Convert your XML resource files to JSON
+
+And if you do run into an issue with XML resource files when using CMA, please submit a bug in this project with the contents of the XML file. 
+
 ## Combined requests
 
 Version 3.15.0 also introduces the concept of combining certain resource types into a single CMA request for further performance gains. In 3.15.0, the following combined requests are submitted:
