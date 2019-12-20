@@ -1,8 +1,9 @@
 The following resource types are all deployed "to" a database - i.e. deploying each of them results in documents being inserted into a database:
 
 - Alerts
-- [[Database Partitions]] (as of version 3.17.0)
 - Flexible Replication
+- Partitions (as of version 3.17.0 - see [[Database Rebalancer]])
+- Query Partitions (as of version 3.17.0 - see [[Database Rebalancer]])
 - Schemas (as of version 3.11.0)
 - Temporal (for configuring bi-temporal support)
 - Triggers (as of version 3.6.2)
