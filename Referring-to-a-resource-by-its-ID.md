@@ -5,7 +5,9 @@ To resolve this, a command class that extends [AbstractResourceCommand](https://
 Here's how it works, using a certificate template and an app server as an example:
 
 1. [DeployCertificateTemplatesCommand](https://github.com/marklogic-community/ml-app-deployer/blob/master/src/main/java/com/marklogic/appdeployer/command/security/DeployCertificateTemplatesCommand.java) sets storeResourceIdsAsCustomTokens to true.
-1. When a cert template is created or updated, AbstractResourceCommand will store a token with a key of "%%id-(resources name)-(resource name)%%" and a value of the created/updated resource ID. Assuming a cert template name of "sample-template" and an ML-generated ID of 12345, the key will be "%%id-certificate-templates-sample-template" and the value will be 12345.
+1. When a cert template is created or updated, AbstractResourceCommand will store a token with a key of "%%id-(resources name)-(resource name)%%" and a value of the created/updated resource ID. Assuming a cert template name of "sample-template" and an ML-generated ID of 12345, the key will be "%%id-certificate-templates-sample-template%%" and the value will be 12345.
 1. In the config file for an app server that wishes to use sample-template, a developer can include (assuming JSON) "ssl-certificate-template":"%%id-certificate-templates-sample-template%%". When that file is processed, the token will be replaced with the ID of the cert template.
+
+Note in the above scenario, DeployServersCommand will only work if DeployCertificateTemplatesCommand has been run, as the latter needs to have populated the token. In ml-gradle terms, that means mlDeployServers will not be able to resolve the token, since that Gradle task doesn't run the command for deploying certificate templates. 
 
 As of version 2.0b3, this has only been tested on certificate templates, but it should work for most commands - just set "storeResourceIdsAsCustomTokens" to true. 
