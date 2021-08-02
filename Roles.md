@@ -17,3 +17,30 @@ Or just turn off all CMA usage:
 If you're using ml-app-deployer libraries directly, you can do the following your with AppConfig instance:
 
     appConfig.getCmaConfig().setDeployRoles(false);
+
+For reference, here's an example of an XML payload with a capability query:
+
+```
+<role-properties xmlns="http://marklogic.com/manage">
+	<role-name>a-qbac-xml-role</role-name>
+	<queries>
+		<capability-query>
+			<capability>read</capability>
+			<query>
+				<cts:word-query xmlns:cts="http://marklogic.com/cts">
+					<cts:text xml:lang="en">hello</cts:text>
+				</cts:word-query>
+			</query>
+		</capability-query>
+		<capability-query>
+			<capability>update</capability>
+			<query>
+				<cts:word-query xmlns:cts="http://marklogic.com/cts">
+					<cts:text xml:lang="en">world</cts:text>
+				</cts:word-query>
+			</query>
+		</capability-query>
+	</queries>
+</role-properties>
+
+```
