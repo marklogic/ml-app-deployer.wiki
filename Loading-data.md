@@ -4,10 +4,10 @@ For an ml-gradle project, it's likely you'll still have plenty of reasons for us
 
 This feature has the following default behavior:
 
-1. src/main/ml-data is the default path for finding files to load. 
-1. Any file in any data path will be loaded with a URI relative to the data path that it belongs to; e.g. the file src/main/ml-data/my/data/test.json will be loaded with a URI of "/my/data/test.json". 
+1. `src/main/ml-data` is the default path for finding files to load. 
+1. Any file in any data path will be loaded with a URI relative to the data path that it belongs to; e.g. the file `src/main/ml-data/my/data/test.json` will be loaded with a URI of `/my/data/test.json`. 
 1. Collections and permissions can be specified via [files in each directory](https://github.com/marklogic-community/ml-javaclient-util/wiki/Loading-files#specifying-collections-and-permissions). 
-1. The files will be loaded via a DatabaseClient that uses the port defined by appConfig.getRestPort(). This can be overridden by specifying a database name to load files into, in which case appConfig.getAppServicesPort() will be used for making a connection.
+1. The files will be loaded via a `DatabaseClient` that uses the port defined by `appConfig.getRestPort()`. This can be overridden by specifying a database name to load files into, in which case `appConfig.getAppServicesPort()` will be used for making a connection.
 
 The following properties are available for configuring this feature (all, unless otherwise noted, were introduced in 3.13.0):
 
@@ -25,3 +25,7 @@ The following properties are available for configuring this feature (all, unless
 ## Filtering content
 
 Starting in 3.15.0, the DataConfig object belonging to AppConfig defaults its fileFilter property to be an instance of [DefaultFileFilter](https://github.com/marklogic-community/ml-javaclient-util/blob/master/src/main/java/com/marklogic/client/ext/modulesloader/impl/DefaultFileFilter.java), which ignores every file starting with a "." or in a directory starting with ".". 
+
+## Cascading collections and permissions 
+
+As of 4.6.0, the properties `mlCascadeCollections` and `mlCascadePermissions` can be set to true so that the settings in `collections.properties` and `permissions.properties` will be applied to child directories, unless a child directory has its own files.
